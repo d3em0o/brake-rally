@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Brake Rally icon">
+  <rect width="64" height="64" rx="12" fill="#17221f"/>
+  <path d="M12 37c0-7 6-13 14-13h12c7 0 13 6 13 13v6H12z" fill="#e33d36"/>
+  <path d="M25 24h12l6 9H19z" fill="#d9f0ff"/>
+  <circle cx="22" cy="44" r="6" fill="#111916"/>
+  <circle cx="44" cy="44" r="6" fill="#111916"/>
+  <path d="M49 35h7v6h-7z" fill="#f7c331"/>
+</svg>

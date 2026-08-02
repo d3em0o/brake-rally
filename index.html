@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A kid-friendly response inhibition racing game with sudden road hazards."
+    >
+    <title>Brake Rally</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="scorebar" aria-label="Game score">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Response inhibition game</p>
+          <h1>Brake Rally</h1>
+        </div>
+        <div class="stat">
+          <span>Stops</span>
+          <strong id="stops">0</strong>
+        </div>
+        <div class="stat">
+          <span>Crashes</span>
+          <strong id="crashes">0</strong>
+        </div>
+        <div class="stat">
+          <span>Avg stop</span>
+          <strong id="avg-stop">--</strong>
+        </div>
+        <button class="restart" id="restart" type="button">Start</button>
+      </section>
+
+      <section class="level-strip" aria-label="Difficulty level">
+        <button class="selected" type="button" data-level="easy" aria-pressed="true">
+          Easy
+        </button>
+        <button type="button" data-level="intermediate" aria-pressed="false">
+          Intermediate
+        </button>
+        <button type="button" data-level="hard" aria-pressed="false">
+          Hard
+        </button>
+      </section>
+
+      <section class="track-card" id="track-card" aria-label="Squiggly race track">
+        <div class="sunlight" aria-hidden="true"></div>
+        <svg
+          class="track-svg"
+          viewBox="0 0 1000 620"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label="A winding race track with a small car"
+        >
+          <defs>
+            <filter id="trackShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="18" stdDeviation="18" floodOpacity="0.22"></feDropShadow>
+            </filter>
+          </defs>
+          <path class="track-shoulder" id="track-shoulder" filter="url(#trackShadow)"></path>
+          <path class="track-road" id="track-road"></path>
+          <path class="track-line" id="track-line"></path>
+        </svg>
+
+        <div class="hazard" id="hazard" aria-hidden="true">
+          <span class="hazard-light"></span>
+          <span class="hazard-shape"></span>
+        </div>
+
+        <div class="burst" id="burst" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <div class="race-car" id="race-car" aria-hidden="true">
+          <span class="car-shadow"></span>
+          <span class="car-body"></span>
+          <span class="car-cabin"></span>
+          <span class="wheel wheel-front"></span>
+          <span class="wheel wheel-back"></span>
+        </div>
+
+        <div class="message-panel" aria-live="polite">
+          <strong id="message">Hold to drive. Release for danger.</strong>
+          <span id="event-label">Easy - Event 0 of 12</span>
+        </div>
+
+        <div class="ready-panel" id="ready-panel">
+          <h2>Hold the track to drive.</h2>
+          <p>When a real road hazard appears, let go before the car reaches it.</p>
+          <button type="button" id="start-practice">Start practice</button>
+        </div>
+      </section>
+
+      <section class="control-strip" aria-label="Driving controls">
+        <button class="gas-button" id="gas-button" type="button">
+          <span class="pedal-icon" aria-hidden="true"></span>
+          <span id="gas-label">Hold to drive</span>
+        </button>
+        <div class="progress-wrap" aria-label="0% complete">
+          <span id="progress-bar"></span>
+        </div>
+        <div class="accuracy">
+          <span>Accuracy</span>
+          <strong id="accuracy">100%</strong>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
